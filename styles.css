@@ -20,8 +20,10 @@ body{
   overflow-x:hidden;
 }
 #logoInicial{
-  width: 500px;
-  height: 60px;
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  object-fit: contain;
 }
 #logoFinal{
   width: 250px;
@@ -35,7 +37,7 @@ a{text-decoration:none}
 .scroll-progress{position:fixed;top:0;left:0;width:0;height:4px;background:var(--cyan);z-index:2000}
 .navbar{
   padding:18px 0;
-  transition:.35s ease;
+  transition: transform .35s ease, background-color .35s ease, padding .35s ease;
   background:rgba(248,251,251,.55);
   backdrop-filter:blur(16px);
   -webkit-backdrop-filter:blur(16px);
@@ -44,6 +46,9 @@ a{text-decoration:none}
   padding:10px 0;
   background:rgba(248,251,251,.92);
   box-shadow:0 8px 30px rgba(10,35,48,.08);
+}
+.navbar.nav-hidden{
+  transform: translateY(-100%);
 }
 .navbar-brand{font-weight:700;letter-spacing:-.06em;font-size:1.65rem;color:var(--ink)}
 .brand-accent{
@@ -143,9 +148,11 @@ footer{background:#071a24;color:#b9cbd0;padding:45px 0 20px}.footer-main{display
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @keyframes scrollDot{0%,100%{transform:translate(-50%,0);opacity:.4}50%{transform:translate(-50%,12px);opacity:1}}
 @media(max-width:991px){
+  #logoInicial{max-width:200px}
   .navbar{background:rgba(248,251,251,.94)}.navbar-collapse{padding:18px 0}.hero-section{padding-top:120px}.hero-image-card img{height:450px}.floating-card-top{left:0}.floating-card-bottom{right:0}
   .section-heading{align-items:start;flex-direction:column}.cta-box{align-items:start;flex-direction:column;padding:40px}
 }
 @media(max-width:575px){
+  #logoInicial{max-width:160px}
   .hero-section{padding-bottom:80px}.hero-section h1{font-size:3.1rem}.hero-image-wrap{padding:7px}.hero-image-card{transform:none;padding:6px;border-radius:25px}.hero-image-card img{height:350px;border-radius:20px}.floating-card{padding:10px 12px}.floating-card-top{top:4%;left:-4%}.floating-card-bottom{right:-4%;bottom:4%}.floating-card strong{font-size:.74rem}.floating-card small{font-size:.62rem}.section-padding{padding:80px 0}.image-frame img{height:380px}.experience-badge{right:5px;bottom:30px}.footer-main,.footer-bottom{align-items:start;flex-direction:column}.cta-box{border-radius:25px;padding:30px}.contact-form{padding:22px}
 }

@@ -6,8 +6,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
   year.textContent = new Date().getFullYear();
 
+  let lastScrollY = window.scrollY;
+
   const onScroll = () => {
     const y = window.scrollY;
+
+    // Oculta a barra ao rolar para baixo e reexibe ao rolar para cima
+    if (y > lastScrollY && y > 100) {
+      nav.classList.add("nav-hidden");
+    } else {
+      nav.classList.remove("nav-hidden");
+    }
+    lastScrollY = y;
+
     nav.classList.toggle("scrolled", y > 35);
     backTop.classList.toggle("show", y > 500);
 
@@ -15,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const max = doc.scrollHeight - window.innerHeight;
     progress.style.width = `${max > 0 ? (y / max) * 100 : 0}%`;
 
-    // Highlight the section currently visible.
+    // Highlight do item visível no menu
     document.querySelectorAll("main section[id]").forEach(section => {
       const top = section.offsetTop - 130;
       const bottom = top + section.offsetHeight;
@@ -112,16 +123,38 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Contact form: front-end validation + success feedback.
-  const form = document.getElementById("contactForm");
-  const toast = new bootstrap.Toast(document.getElementById("successToast"), {delay:4500});
+
+ const form = document.getElementById("contactForm");
 
   form.addEventListener("submit", event => {
     event.preventDefault();
+
     if (!form.checkValidity()) {
       form.classList.add("was-validated");
       return;
     }
-    toast.show();
+
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const subject = document.getElementById("subject").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    const whatsappNumber = "5551999627101";
+
+    const textMessage = 
+      `*Novo Contato via Site*\n\n` +
+      `*Nome:* ${name}\n` +
+      `*Telefone:* ${phone}\n` +
+      `*E-mail:* ${email}\n` +
+      `*Assunto:* ${subject || "Não informado"}\n` +
+      `*Mensagem:* ${message}`;
+
+    const encodedText = encodeURIComponent(textMessage);
+    const whatsappUrl = `https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${encodedText}`;
+
+    window.open(whatsappUrl, "_blank");
+
     form.reset();
     form.classList.remove("was-validated");
   });
@@ -136,3 +169,27 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+//   const form = document.getElementById("contactForm");
+//   const toast = new bootstrap.Toast(document.getElementById("successToast"), {delay:4500});
+
+//   form.addEventListener("submit", event => {
+//     event.preventDefault();
+//     if (!form.checkValidity()) {
+//       form.classList.add("was-validated");
+//       return;
+//     }
+//     toast.show();
+//     form.reset();
+//     form.classList.remove("was-validated");
+//   });
+
+//   // Close mobile menu after navigation.
+//   document.querySelectorAll("#navMenu .nav-link, #navMenu .btn").forEach(link => {
+//     link.addEventListener("click", () => {
+//       const menu = document.getElementById("navMenu");
+//       if (menu.classList.contains("show")) {
+//         bootstrap.Collapse.getOrCreateInstance(menu).hide();
+//       }
+//     });
+//   });
+// });
